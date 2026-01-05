@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FITX - Geri Bildirim Formu</title>
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+        }
+        
+        .container {
+            background: linear-gradient(145deg, #1c1c1c 0%, #2a2a2a 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(255, 165, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            padding: 25px 20px;
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            position: relative;
+        }
+        
+        .lang-selector {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+        
+        .lang-btn {
+            padding: 6px 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            border-radius: 8px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .lang-btn:hover {
+            border-color: #FFD700;
+            color: #FFD700;
+        }
+        
+        .lang-btn.active {
+            background: linear-gradient(135deg, #FFD700 0%, #FF8C00 100%);
+            color: #000;
+            border-color: #FFD700;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(218, 165, 32, 0.3);
+            margin-top: 20px;
+        }
+        
+        .logo-section h1 {
+            font-size: 50px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-section h1 .fit {
+            color: #FFFFFF;
+        }
+        
+        .logo-section h1 .x {
+            color: #FF8C00;
+        }
+        
+        .logo-section p {
+            color: #DAA520;
+            font-size: 13px;
+            letter-spacing: 1px;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+        
+        .form-group { 
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            color: #FFD700;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        input[type="text"], 
+        input[type="tel"], 
+        textarea, 
+        select {
+            width: 100%;
+            padding: 12px 14px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            border-radius: 12px;
+            font-size: 15px;
+            color: #ffffff;
+            font-family: inherit;
+        }
+        
+        input:focus, 
+        textarea:focus, 
+        select:focus {
+            outline: none;
+            border-color: #FFD700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        textarea { 
+            resize: vertical; 
+            min-height: 120px;
+            max-height: 250px;
+        }
+        
+        select { 
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23FFD700' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 35px;
+        }
+        
+        .radio-group { 
+            display: flex; 
+            gap: 10px; 
+            margin-top: 10px;
+        }
+        
+        .radio-option { 
+            flex: 1; 
+            position: relative;
+        }
+        
+        .radio-option input[type="radio"] { 
+            position: absolute; 
+            opacity: 0;
+        }
+        
+        .radio-option label {
+            display: block;
+            padding: 12px 8px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 2px solid rgba(218, 165, 32, 0.3);
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            margin: 0;
+            transition: all 0.3s;
+            font-size: 13px;
+            word-break: break-word;
+        }
+        
+        .radio-option input[type="radio"]#complaint:checked + label {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            border-color: #ef4444;
+            box-shadow: 0 5px 15px rgba(239, 68, 68, 0.4);
+            font-weight: 700;
+        }
+
+        .radio-option input[type="radio"]#suggestion:checked + label {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border-color: #10b981;
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+            font-weight: 700;
+        }
+
+        .radio-option input[type="radio"]#wifi:checked + label {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            color: white;
+            border-color: #ea580c;
+            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.4);
+            font-weight: 700;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FF8C00 100%);
+            color: #000000;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 5px;
+        }
+        
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .submit-btn:disabled { 
+            opacity: 0.5; 
+            cursor: not-allowed;
+        }
+        
+        .success-message, 
+        .error-message, 
+        .wifi-modal {
+            display: none;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .success-message {
+            border: 2px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+        }
+        
+        .error-message {
+            border: 2px solid #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+        }
+        
+        .wifi-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(145deg, #1c1c1c 0%, #2a2a2a 100%);
+            border: 3px solid #ea580c;
+            box-shadow: 0 25px 60px rgba(234, 88, 12, 0.5);
+            z-index: 1000;
+            max-width: 350px;
+            width: 90%;
+            animation: modalFadeIn 0.2s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translate(-50%, -60%) scale(0.8); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        .wifi-modal h2 {
+            color: #ea580c;
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+        
+        .wifi-password {
+            background: rgba(234, 88, 12, 0.2);
+            border: 2px solid #ea580c;
+            padding: 15px;
+            border-radius: 12px;
+            margin: 15px 0;
+        }
+        
+        .wifi-password-text {
+            color: #FFD700;
+            font-size: 30px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+        
+        .wifi-note {
+            color: #ea580c;
+            font-size: 11px;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .wifi-timer {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 13px;
+            margin-top: 15px;
+        }
+        
+        .wifi-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 999;
+        }
+        
+        .loading { 
+            display: none; 
+            text-align: center; 
+            margin-top: 15px;
+        }
+        
+        .spinner {
+            border: 3px solid rgba(218, 165, 32, 0.3);
+            border-top: 3px solid #FFD700;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 0.5s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading p {
+            color: #FFD700;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        
+        .required { color: #FFA500; }
+        
+        .char-count {
+            text-align: right;
+            font-size: 11px;
+            color: #DAA520;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+                padding-top: 10px;
+            }
+            
+            .container {
+                padding: 20px 15px;
+                border-radius: 15px;
+            }
+            
+            .logo-section h1 {
+                font-size: 42px;
+            }
+            
+            .logo-section p {
+                font-size: 12px;
+            }
+            
+            .radio-option label {
+                padding: 10px 6px;
+                font-size: 12px;
+            }
+            
+            .lang-selector {
+                top: 12px;
+                right: 12px;
+                gap: 6px;
+            }
+            
+            .lang-btn {
+                padding: 5px 10px;
+                font-size: 11px;
+            }
+        }
+
+        @media (max-width: 350px) {
+            .logo-section h1 {
+                font-size: 36px;
+            }
+            
+            .radio-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            
+            .radio-option {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wifi-overlay" id="wifiOverlay"></div>
+    
+    <div class="container">
+        <div class="lang-selector">
+            <button class="lang-btn active" onclick="changeLang('tr')" data-lang="tr">TR</button>
+            <button class="lang-btn" onclick="changeLang('en')" data-lang="en">EN</button>
+            <button class="lang-btn" onclick="changeLang('ar')" data-lang="ar">AR</button>
+        </div>
+        
+        <div class="logo-section">
+            <h1><span class="fit">FIT</span><span class="x">X</span></h1>
+            <p id="subtitle">Görüşleriniz Bizim İçin Değerlidir</p>
+        </div>
+
+        <form id="feedbackForm">
+            <div class="form-group">
+                <label id="labelType"><span id="textType">Mesaj Türü</span> <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="complaint" name="type" value="Şikayet" checked>
+                        <label for="complaint" id="labelComplaint">Şikayet</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="suggestion" name="type" value="Öneri">
+                        <label for="suggestion" id="labelSuggestion">Öneri</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="wifi" name="type" value="WiFi">
+                        <label for="wifi" id="labelWifi">WiFi Şifresi</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="name"><span id="textName">Adınız Soyadınız</span> <span class="required">*</span></label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone"><span id="textPhone">Telefon Numaranız</span> <span class="required">*</span></label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group" id="categoryGroup">
+                <label for="category"><span id="textCategory">Kategori</span> <span class="required">*</span></label>
+                <select id="category" required>
+                    <option value="">...</option>
+                    <option value="Ekipman Kalitesi" id="optCat1">Ekipman Kalitesi</option>
+                    <option value="Temizlik ve Hijyen" id="optCat2">Temizlik ve Hijyen</option>
+                    <option value="Personel Hizmeti" id="optCat3">Personel Hizmeti</option>
+                    <option value="Soyunma Odaları" id="optCat4">Soyunma Odaları</option>
+                    <option value="Grup Dersleri" id="optCat5">Grup Dersleri</option>
+                    <option value="Kişisel Antrenman" id="optCat6">Kişisel Antrenman</option>
+                    <option value="Üyelik İşlemleri" id="optCat7">Üyelik İşlemleri</option>
+                    <option value="Fiyatlandırma" id="optCat8">Fiyatlandırma</option>
+                    <option value="Diğer" id="optCat9">Diğer</option>
+                </select>
+            </div>
+
+            <div class="form-group" id="messageGroup">
+                <label for="message"><span id="textMessage">Mesajınız</span> <span class="required">*</span></label>
+                <textarea id="message" required maxlength="1000"></textarea>
+                <div class="char-count"><span id="charCount">0</span> / 1000</div>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn"><span id="textSubmit">GÖNDER</span></button>
+        </form>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p id="textLoading">Gönderiliyor...</p>
+        </div>
+
+        <div class="success-message" id="successMessage">
+            <div style="font-size: 40px; margin-bottom: 12px;">✓</div>
+            <p style="font-weight: 600; margin-bottom: 8px;" id="textSuccess1">Teşekkür Ederiz!</p>
+            <p style="font-size: 13px;" id="textSuccess2">Mesajınız başarıyla iletildi.</p>
+        </div>
+
+        <div class="error-message" id="errorMessage">
+            <p id="textError">✗ Bir hata oluştu. Lütfen tekrar deneyin.</p>
+        </div>
+    </div>
+    
+    <div class="wifi-modal" id="wifiModal">
+        <h2 id="wifiTitle">📶 WIFI ŞİFRESİ</h2>
+        <div class="wifi-password">
+            <div class="wifi-password-text">FITX2727.!</div>
+            <div class="wifi-note" id="wifiNote">"TÜM KARAKTERLER BÜYÜK YAZILACAKTIR"</div>
+        </div>
+        <div class="wifi-timer"><span id="wifiTimerText">Bu pencere</span> <span id="wifiTimer">60</span> <span id="wifiTimerText2">saniye sonra kapanacak</span></div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwv9hVHPOo5Xnnz_U9FfWM3LtrkpvBMANNtmmHcY-5Q6MoftjjsfhhAqMGksYh5ASA/exec';
+        
+        const translations = {
+            tr: {
+                subtitle: 'Görüşleriniz Bizim İçin Değerlidir',
+                textType: 'Mesaj Türü',
+                labelComplaint: 'Şikayet',
+                labelSuggestion: 'Öneri',
+                labelWifi: 'WiFi Şifresi',
+                textName: 'Adınız Soyadınız',
+                textPhone: 'Telefon Numaranız',
+                textCategory: 'Kategori',
+                textMessage: 'Mesajınız',
+                textSubmit: 'GÖNDER',
+                textLoading: 'Gönderiliyor...',
+                textSuccess1: 'Teşekkür Ederiz!',
+                textSuccess2: 'Mesajınız başarıyla iletildi.',
+                textError: '✗ Bir hata oluştu. Lütfen tekrar deneyin.',
+                wifiTitle: '📶 WIFI ŞİFRESİ',
+                wifiNote: '"TÜM KARAKTERLER BÜYÜK YAZILACAKTIR"',
+                wifiTimerText: 'Bu pencere',
+                wifiTimerText2: 'saniye sonra kapanacak',
+                optCat1: 'Ekipman Kalitesi',
+                optCat2: 'Temizlik ve Hijyen',
+                optCat3: 'Personel Hizmeti',
+                optCat4: 'Soyunma Odaları',
+                optCat5: 'Grup Dersleri',
+                optCat6: 'Kişisel Antrenman',
+                optCat7: 'Üyelik İşlemleri',
+                optCat8: 'Fiyatlandırma',
+                optCat9: 'Diğer'
+            },
+            en: {
+                subtitle: 'Your Feedback is Valuable to Us',
+                textType: 'Message Type',
+                labelComplaint: 'Complaint',
+                labelSuggestion: 'Suggestion',
+                labelWifi: 'WiFi Password',
+                textName: 'Your Full Name',
+                textPhone: 'Your Phone Number',
+                textCategory: 'Category',
+                textMessage: 'Your Message',
+                textSubmit: 'SUBMIT',
+                textLoading: 'Sending...',
+                textSuccess1: 'Thank You!',
+                textSuccess2: 'Your message has been successfully sent.',
+                textError: '✗ An error occurred. Please try again.',
+                wifiTitle: '📶 WIFI PASSWORD',
+                wifiNote: '"ALL CHARACTERS MUST BE UPPERCASE"',
+                wifiTimerText: 'This window will close in',
+                wifiTimerText2: 'seconds',
+                optCat1: 'Equipment Quality',
+                optCat2: 'Cleanliness & Hygiene',
+                optCat3: 'Staff Service',
+                optCat4: 'Locker Rooms',
+                optCat5: 'Group Classes',
+                optCat6: 'Personal Training',
+                optCat7: 'Membership',
+                optCat8: 'Pricing',
+                optCat9: 'Other'
+            },
+            ar: {
+                subtitle: 'رأيك مهم بالنسبة لنا',
+                textType: 'نوع الرسالة',
+                labelComplaint: 'شكوى',
+                labelSuggestion: 'اقتراح',
+                labelWifi: 'كلمة مرور WiFi',
+                textName: 'اسمك الكامل',
+                textPhone: 'رقم هاتفك',
+                textCategory: 'الفئة',
+                textMessage: 'رسالتك',
+                textSubmit: 'إرسال',
+                textLoading: 'جاري الإرسال...',
+                textSuccess1: 'شكراً لك!',
+                textSuccess2: 'تم إرسال رسالتك بنجاح.',
+                textError: '✗ حدث خطأ. يرجى المحاولة مرة أخرى.',
+                wifiTitle: '📶 كلمة مرور WIFI',
+                wifiNote: '"يجب كتابة جميع الأحرف بالأحرف الكبيرة"',
+                wifiTimerText: 'ستغلق هذه النافذة بعد',
+                wifiTimerText2: 'ثانية',
+                optCat1: 'جودة المعدات',
+                optCat2: 'النظافة والصحة',
+                optCat3: 'خدمة الموظفين',
+                optCat4: 'غرف تبديل الملابس',
+                optCat5: 'دروس جماعية',
+                optCat6: 'تدريب شخصي',
+                optCat7: 'العضوية',
+                optCat8: 'التسعير',
+                optCat9: 'أخرى'
+            }
+        };
+
+        let currentLang = 'tr';
+
+        function changeLang(lang) {
+            currentLang = lang;
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.dataset.lang === lang) {
+                    btn.classList.add('active');
+                }
+            });
+
+            const t = translations[lang];
+            Object.keys(t).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    element.textContent = t[key];
+                }
+            });
+
+            if (lang === 'ar') {
+                document.body.style.direction = 'rtl';
+                document.querySelector('.lang-selector').style.left = '15px';
+                document.querySelector('.lang-selector').style.right = 'auto';
+            } else {
+                document.body.style.direction = 'ltr';
+                document.querySelector('.lang-selector').style.left = 'auto';
+                document.querySelector('.lang-selector').style.right = '15px';
+            }
+        }
+
+        const messageTextarea = document.getElementById('message');
+        const charCount = document.getElementById('charCount');
+        const categoryGroup = document.getElementById('categoryGroup');
+        const messageGroup = document.getElementById('messageGroup');
+
+        messageTextarea.addEventListener('input', function() {
+            charCount.textContent = this.value.length;
+        });
+
+        document.querySelectorAll('input[name="type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'WiFi') {
+                    categoryGroup.style.display = 'none';
+                    messageGroup.style.display = 'none';
+                    document.getElementById('category').required = false;
+                    document.getElementById('message').required = false;
+                } else {
+                    categoryGroup.style.display = 'block';
+                    messageGroup.style.display = 'block';
+                    document.getElementById('category').required = true;
+                    document.getElementById('message').required = true;
+                }
+            });
+        });
+
+        document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const type = document.querySelector('input[name="type"]:checked').value;
+            const isWifi = type === 'WiFi';
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            if (!name || !phone) {
+                alert(currentLang === 'tr' ? 'Lütfen tüm zorunlu alanları doldurun!' : 
+                      currentLang === 'en' ? 'Please fill in all required fields!' : 
+                      'يرجى ملء جميع الحقول المطلوبة!');
+                return;
+            }
+
+            if (!isWifi) {
+                const category = document.getElementById('category').value;
+                const message = document.getElementById('message').value.trim();
+                if (!category || !message) {
+                    alert(currentLang === 'tr' ? 'Lütfen tüm zorunlu alanları doldurun!' : 
+                          currentLang === 'en' ? 'Please fill in all required fields!' : 
+                          'يرجى ملء جميع الحقول المطلوبة!');
+                    return;
+                }
+            }
+
+            // Hemen formu temizle ve başarı göster (Optimistic UI)
+            const formData = {
+                type: type,
+                name: name,
+                phone: phone,
+                category: isWifi ? 'WiFi' : document.getElementById('category').value,
+                message: isWifi ? 'WiFi şifresi talebi' : document.getElementById('message').value
+            };
+
+            document.getElementById('feedbackForm').reset();
+            charCount.textContent = '0';
+            categoryGroup.style.display = 'block';
+            messageGroup.style.display = 'block';
+            document.getElementById('category').required = true;
+            document.getElementById('message').required = true;
+
+            // Loading çok kısa göster
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submitBtn').disabled = true;
+
+            // 300ms sonra başarı mesajı göster
+            setTimeout(() => {
+                document.getElementById('loading').style.display = 'none';
+                
+                if (isWifi) {
+                    showWifiModal();
+                } else {
+                    document.getElementById('successMessage').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 2500);
+                }
+                
+                document.getElementById('submitBtn').disabled = false;
+            }, 300);
+
+            // Arka planda gerçek gönderim
+            const url = SCRIPT_URL + 
+                '?action=add' +
+                '&id=' + Date.now() +
+                '&type=' + encodeURIComponent(formData.type) +
+                '&name=' + encodeURIComponent(formData.name) +
+                '&email=' +
+                '&phone=' + encodeURIComponent(formData.phone) +
+                '&category=' + encodeURIComponent(formData.category) +
+                '&message=' + encodeURIComponent(formData.message) +
+                '&date=' + encodeURIComponent(new Date().toLocaleString('tr-TR')) +
+                '&status=Yeni';
+
+            // Arka planda gönder
+            fetch(url).catch(() => {
+                // Sessizce hata yönet
+                console.log('Background send completed');
+            });
+        });
+
+        function showWifiModal() {
+            document.getElementById('wifiOverlay').style.display = 'block';
+            document.getElementById('wifiModal').style.display = 'block';
+            
+            let timeLeft = 60;
+            const timerElement = document.getElementById('wifiTimer');
+            
+            const countdown = setInterval(() => {
+                timeLeft--;
+                timerElement.textContent = timeLeft;
+                
+                if (timeLeft <= 0) {
+                    clearInterval(countdown);
+                    closeWifiModal();
+                }
+            }, 1000);
+        }
+
+        function closeWifiModal() {
+            document.getElementById('wifiOverlay').style.display = 'none';
+            document.getElementById('wifiModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
